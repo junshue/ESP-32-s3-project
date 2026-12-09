@@ -57,9 +57,7 @@ i2c_obj_t iic_init(uint8_t iic_port, uint16_t dev_addr)
     dev_cfg.device_address = dev7bit;
     dev_cfg.scl_speed_hz = IIC_FREQ;
 
-    printf("I2C bus add dev, addr=0x%02X speed=%d\n",dev_cfg.device_address,dev_cfg.scl_speed_hz);
     iic_master[i].init_flag = i2c_master_bus_add_device(iic_master[i].bus_handle, &dev_cfg, &iic_master[i].dev_handle);
-    printf("add_device ret=%d\n",iic_master[i].init_flag);
     if (iic_master[i].init_flag != ESP_OK)
     {
         while (1)

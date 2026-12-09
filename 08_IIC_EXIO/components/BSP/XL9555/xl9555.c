@@ -38,7 +38,7 @@ esp_err_t xl9555_write_byte(uint8_t reg, uint8_t *data, size_t len)
         {.len = 1, .buf = &reg},
         {.len = len, .buf = data},
     };
-    return i2c_transfer(&xl9555_i2c_master, 2, bufs, I2C_FLAG_STOP);
+    return i2c_transfer(&xl9555_i2c_master, 2, bufs, I2C_FLAG_WRITE | I2C_FLAG_STOP);
 }
 
 /**

@@ -44,47 +44,47 @@ void app_main(void)
     xl9555_init(&i2c0_master);   /* 传入地址 */
     show_mesg();
 
-    // while(1)
-    // {
-    //     key = xl9555_key_scan(0);
+    while(1)
+    {
+        key = xl9555_key_scan(0);
 
-    //     switch (key)
-    //     {
-    //         case KEY0_PRES:
-    //         {
-    //             printf("KEY0 has been pressed \n");
-    //             xl9555_pin_write(BEEP_IO, 0);
-    //             break;
-    //         }
-    //         case KEY1_PRES:
-    //         {
-    //             printf("KEY1 has been pressed \n");
-    //             xl9555_pin_write(BEEP_IO, 1);
-    //             break;
-    //         }
-    //         case KEY2_PRES:
-    //         {
-    //             printf("KEY2 has been pressed \n");
-    //             LED(0);
-    //             break;
-    //         }
-    //         case KEY3_PRES:
-    //         {
-    //             printf("KEY3 has been pressed \n");
-    //             LED(1);
-    //             break;
-    //         }
-    //         default:
-    //         {
-    //             break;
-    //         }
-    //     }
-    //     vTaskDelay(pdMS_TO_TICKS(200));
-    // }
-    while(1){
-        uint8_t buf[2];
-        esp_err_t r = xl9555_read_byte(buf,2);
-        printf("I2C ret:%d  IN_PORT0:%02X IN_PORT1:%02X \n", r, buf[0], buf[1]);
-        vTaskDelay(pdMS_TO_TICKS(500));
+        switch (key)
+        {
+            case KEY0_PRES:
+            {
+                printf("KEY0 has been pressed \n");
+                xl9555_pin_write(BEEP_IO, 0);
+                break;
+            }
+            case KEY1_PRES:
+            {
+                printf("KEY1 has been pressed \n");
+                xl9555_pin_write(BEEP_IO, 1);
+                break;
+            }
+            case KEY2_PRES:
+            {
+                printf("KEY2 has been pressed \n");
+                LED(0);
+                break;
+            }
+            case KEY3_PRES:
+            {
+                printf("KEY3 has been pressed \n");
+                LED(1);
+                break;
+            }
+            default:
+            {
+                break;
+            }
+        }
+        vTaskDelay(pdMS_TO_TICKS(200));
     }
+    // while(1){
+    //     uint8_t buf[2];
+    //     esp_err_t r = xl9555_read_byte(buf,2);
+    //     printf("I2C ret:%d  IN_PORT0:%02X IN_PORT1:%02X \n", r, buf[0], buf[1]);
+    //     vTaskDelay(pdMS_TO_TICKS(500));
+    // }
 }
